@@ -1,0 +1,26 @@
+# Publishes a release when CHANGELOG.md on master starts with a new version.
+# The release includes the zip that Factorio installs, from the downloads folder.
+name: Release
+on:
+  push:
+    branches: [master]
+    paths: [CHANGELOG.md]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the newest version if it isn't out yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(grep -m1 -oE '^## \[?v?[0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | grep -oE '[0-9]+\.[0-9]+\.[0-9]+$')
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already published"
+            exit 0
+          fi
+          awk '/^## /{n++; next} n==1' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create "v$version" --target "$GITHUB_SHA" --title "$version" --notes-file "$RUNNER_TEMP/notes.md" "downloads/coordinates_$version.zip"

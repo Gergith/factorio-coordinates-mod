@@ -1,6 +1,5 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.0
-Date: 2026-12-24
   Features:
     - Works with Factorio 2.1, with or without Space Age.
     - The options are now in the game, under Mod settings, and each player has their own.

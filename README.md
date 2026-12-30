@@ -4,7 +4,7 @@
 
 **Always know where you are standing in Factorio.**
 
-[Install](#install) · [Set up](#set-up) · [What's new](changelog.txt) · [Report a problem](../../issues)
+[Install](#install) · [Set up](#set-up) · [What's new](CHANGELOG.md) · [Report a problem](../../issues)
 
 </div>
 
@@ -77,7 +77,7 @@ Claude has run the mod's code in a simulated game, with planets, space platforms
 
 ## More
 
-- [What changed in each version](changelog.txt)
+- [What changed in each version](CHANGELOG.md)
 - [How it works, and how to change it](docs/development.md)
 
 Something wrong, or an idea? [Open an issue](../../issues). Coordinates is written with the help of AI and tested in a simulated game. Thanks to Skuzzzy for contributing to version 1.1.0.

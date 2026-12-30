@@ -4,12 +4,15 @@ This checks the mod's logic. It does not prove that Factorio itself will load it
 """
 import json
 import re
+import sys
 import zipfile
 from pathlib import Path
 
 import lupa.lua52 as lupa
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "docs"))
+from package import factorio_changelog  # noqa: E402
 
 FAKE_GAME = """
 defaults = {}
@@ -100,8 +103,9 @@ def main():
 
     # The files must agree with each other.
     version = json.loads((ROOT / "info.json").read_text())["version"]
-    changelog = (ROOT / "changelog.txt").read_text()
-    check("changelog version", re.search(r"^Version: (.+)$", changelog, re.M).group(1), version)
+    changelog = (ROOT / "CHANGELOG.md").read_text()
+    check("changelog version", re.search(r"^## (.+)$", changelog, re.M).group(1), version)
+    check("changelog.txt is up to date", (ROOT / "changelog.txt").read_text(), factorio_changelog(changelog))
     check("testing chart version", f"version {version}." in (ROOT / "docs/testing.md").read_text(), True)
     check("readme version", f"coordinates_{version}.zip" in (ROOT / "README.md").read_text(), True)
     names = re.findall(r'name = "(coordinates-[^"]+)"', (ROOT / "settings.lua").read_text())
